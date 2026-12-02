@@ -30,8 +30,8 @@ class _SafeDataLoaderCaller(type):
         cls.sequential = data.dataloader.SequentialSampler
         cls.random = data.dataloader.RandomSampler
 
-        def safe_sampler_callable(sampler_cls, dataset):
-            return SafeSampler(dataset, sampler_cls(dataset))
+        def safe_sampler_callable(sampler_cls, dataset, *args, **kwargs):
+            return SafeSampler(dataset, sampler_cls(dataset, *args, **kwargs))
 
         data.dataloader.SequentialSampler = partial(
             safe_sampler_callable, data.SequentialSampler
