@@ -57,7 +57,8 @@ class SafeDataset(torch.utils.data.Dataset):
 
     def _reset_index(self):
         """Resets the safe and unsafe samples indices."""
-        self._safe_indices = self._unsafe_indices = []
+        self._safe_indices = []
+        self._unsafe_indices = []
 
     @property
     def is_index_built(self):
